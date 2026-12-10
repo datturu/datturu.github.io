@@ -445,8 +445,8 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
 
       <div class="stats">
         <div class="stat reveal"><b class="grad">4+</b><span>years in AI &amp; cloud</span></div>
-        <div class="stat reveal"><b class="grad">1.2M+</b><span>data points parsed daily</span></div>
-        <div class="stat reveal"><b class="grad">95%</b><span>less manual review with LLM agents</span></div>
+        <div class="stat reveal"><b class="grad">1.2M+</b><span>data points processed daily</span></div>
+        <div class="stat reveal"><b class="grad">63&rarr;85%</b><span>agent accuracy after eval-driven fixes</span></div>
         <div class="stat reveal"><b class="grad">94.5%</b><span>accuracy in published research</span></div>
       </div>
     </div>
@@ -498,10 +498,12 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
             <div class="job-head"><h3>AI Specialist</h3><span class="date">Nov 2025 – Present</span></div>
             <div class="company">Alliance Data Solutions <span class="loc">· Green Cove Springs, FL</span></div>
             <ul>
-              <li>Architected agentic GenAI workflows with Claude that drive multi-threaded Python web automation and REST API integrations, increasing data collection speed by <b>40%</b> and parsing <b>1.2M+</b> data points daily.</li>
-              <li>Engineered schema-validated outputs for production LLM agents, cutting manual data review by <b>95%</b> and reducing pipeline ingestion errors to near zero.</li>
+              <li>Built and run a production LLM classification pipeline that labels building permits into <b>102</b> categories with structured JSON outputs, sends low-confidence cases to human review, and uses a second model to audit the labels, processing <b>1.2M+</b> data points daily.</li>
+              <li>Built human-in-the-loop LLM agents on the Claude API with schema-validated outputs, prompt-injection isolation, per-agent budgets and an approval inbox; raised a lead follow-up agent from <b>63%</b> to <b>85%</b> on an eval of 60 past leads.</li>
+              <li>Run a fleet of ~<b>700</b> web scrapers across <b>699</b> US jurisdictions, and audited 1.86M records to remove silent failures, cutting blank records from <b>28.6%</b> to <b>0.5%</b>.</li>
+              <li>Deploy the platform on Google Cloud (Docker, Cloud Build, Cloud Run, Secret Manager, Cloud SQL, Cloud Scheduler) and harden it against the OWASP risks for LLM applications.</li>
             </ul>
-            <div class="tags"><span class="tag">Claude</span><span class="tag">Python</span><span class="tag">Structured outputs</span><span class="tag">Web automation</span><span class="tag">REST APIs</span></div>
+            <div class="tags"><span class="tag">Claude</span><span class="tag">OpenAI</span><span class="tag">Pydantic</span><span class="tag">Evals</span><span class="tag">Human-in-the-loop</span><span class="tag">Playwright</span><span class="tag">Cloud Run</span><span class="tag">Docker</span></div>
           </div>
         </div>
 
@@ -596,9 +598,132 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
       <div class="reveal">
         <div class="label">// projects</div>
         <h2>Things I've built</h2>
-        <p class="sub">Personal and academic projects. Most of my professional work is proprietary, so it isn't shown here.</p>
+        <p class="sub">Highlights from my professional work, drawn as diagrams with no company data, followed by personal and academic projects.</p>
       </div>
       <div class="p-list">
+        <article class="p-row reveal">
+          <div class="p-media"><svg viewBox="0 0 640 400" role="img" aria-label="Illustration: human-in-the-loop lead agent and its eval scores" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid-lead" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="rgba(255,255,255,0.045)"/></pattern>
+    <radialGradient id="glow-lead" cx="30%" cy="20%" r="80%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".16"/><stop offset=".5" stop-color="#a78bfa" stop-opacity=".08"/><stop offset="1" stop-color="#0c1019" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="#0c1019"/>
+  <rect width="640" height="400" fill="url(#grid-lead)"/>
+  <rect width="640" height="400" fill="url(#glow-lead)"/>
+
+<rect x="24" y="52" width="104" height="64" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<text x="76" y="80" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#e8ecf4" text-anchor="middle">New lead</text>
+<text x="76" y="99" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9aa4b8" text-anchor="middle">website form</text>
+<text x="137" y="89" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#22d3ee" text-anchor="middle">&#8594;</text>
+<rect x="146" y="52" width="104" height="64" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<text x="198" y="80" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#e8ecf4" text-anchor="middle">Rules</text>
+<text x="198" y="99" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9aa4b8" text-anchor="middle">hot / warm / cold</text>
+<text x="259" y="89" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#22d3ee" text-anchor="middle">&#8594;</text>
+<rect x="268" y="52" width="104" height="64" rx="12" fill="rgba(167,139,250,.12)" stroke="#a78bfa"/>
+<text x="320" y="80" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#e8ecf4" text-anchor="middle">Claude</text>
+<text x="320" y="99" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9aa4b8" text-anchor="middle">drafts email</text>
+<text x="381" y="89" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#22d3ee" text-anchor="middle">&#8594;</text>
+<rect x="390" y="52" width="104" height="64" rx="12" fill="rgba(52,211,153,.10)" stroke="#34d399"/>
+<text x="442" y="80" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#e8ecf4" text-anchor="middle">Staff</text>
+<text x="442" y="99" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9aa4b8" text-anchor="middle">approve / edit</text>
+<text x="503" y="89" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#22d3ee" text-anchor="middle">&#8594;</text>
+<rect x="512" y="52" width="104" height="64" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<text x="564" y="80" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#e8ecf4" text-anchor="middle">Sent</text>
+<text x="564" y="99" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9aa4b8" text-anchor="middle">to customer</text>
+<text x="24" y="146" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6b7489">nothing reaches a customer without a person&#8217;s approval</text>
+<g transform="translate(24 172)"><rect width="592" height="196" rx="16" fill="rgba(7,9,15,.8)" stroke="rgba(255,255,255,.12)"/>
+<circle cx="20" cy="20" r="4.5" fill="#f87171"/><circle cx="36" cy="20" r="4.5" fill="#fbbf24"/><circle cx="52" cy="20" r="4.5" fill="#34d399"/>
+<text x="74" y="24" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6b7489">eval &#183; 60 past leads, graded against what staff really did</text>
+<text x="20" y="71" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#9aa4b8">round 1</text>
+<rect x="96" y="56" width="400" height="22" rx="6" fill="rgba(255,255,255,.05)"/>
+<rect x="96" y="56" width="253" height="22" rx="6" fill="#22d3ee" fill-opacity=".75"/>
+<text x="508" y="72" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#e8ecf4">38/60</text>
+<text x="20" y="115" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#9aa4b8">round 2</text>
+<rect x="96" y="100" width="400" height="22" rx="6" fill="rgba(255,255,255,.05)"/>
+<rect x="96" y="100" width="280" height="22" rx="6" fill="#22d3ee" fill-opacity=".75"/>
+<text x="508" y="116" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#e8ecf4">42/60</text>
+<text x="20" y="159" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#9aa4b8">round 3</text>
+<rect x="96" y="144" width="400" height="22" rx="6" fill="rgba(255,255,255,.05)"/>
+<rect x="96" y="144" width="340" height="22" rx="6" fill="#34d399" fill-opacity=".75"/>
+<text x="508" y="160" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="#e8ecf4">51/60</text>
+</g></svg></div>
+          <div class="p-body">
+            <div class="p-meta"><span class="p-num">01</span><span class="pub">work</span></div>
+            <h3>Human-in-the-loop Lead Agent</h3>
+            <p>An LLM agent that follows up on permit-service leads. Plain rules rate each lead; Claude drafts the questions, quote and follow-ups from the company&#8217;s own price list; staff approve, edit or reject every draft before it is sent.</p><p>I built an eval from 60 past leads with known outcomes and raised the agent from 38 to 51 correct (63% &#8594; 85%) by fixing its context, data and decision rules.</p>
+            <div class="tags"><span class="tag">Claude API</span><span class="tag">Pydantic</span><span class="tag">FastAPI</span><span class="tag">Evals</span><span class="tag">Human-in-the-loop</span></div>
+          </div>
+        </article>
+        <article class="p-row reveal">
+          <div class="p-media"><svg viewBox="0 0 640 400" role="img" aria-label="Illustration: n8n permit status agent with Telegram approval" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid-n8n" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="rgba(255,255,255,0.045)"/></pattern>
+    <radialGradient id="glow-n8n" cx="30%" cy="20%" r="80%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".16"/><stop offset=".5" stop-color="#a78bfa" stop-opacity=".08"/><stop offset="1" stop-color="#0c1019" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="#0c1019"/>
+  <rect width="640" height="400" fill="url(#grid-n8n)"/>
+  <rect width="640" height="400" fill="url(#glow-n8n)"/>
+
+<g transform="translate(40 30)"><rect width="230" height="340" rx="24" fill="#0a0d14" stroke="rgba(255,255,255,.18)" stroke-width="2"/><rect x="10" y="12" width="210" height="316" rx="18" fill="#121726"/>
+<text x="26" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#e8ecf4">Permit Bot</text><text x="26" y="60" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6b7489">Telegram</text>
+<rect x="62" y="80" width="148" height="34" rx="12" fill="rgba(34,211,238,.18)"/><text x="74" y="101" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#e8ecf4">Permit 12345 &#183; Orlando</text>
+<rect x="20" y="128" width="170" height="50" rx="12" fill="rgba(255,255,255,.06)"/><text x="32" y="148" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#e8ecf4">Status: In review</text><text x="32" y="166" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9aa4b8">2 reviewer comments found</text>
+<rect x="20" y="192" width="190" height="112" rx="12" fill="rgba(167,139,250,.12)" stroke="#a78bfa" stroke-opacity=".45"/>
+<text x="32" y="212" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#a78bfa">TO MANAGER</text><text x="32" y="232" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#e8ecf4">Draft email to customer</text><text x="32" y="249" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#9aa4b8">ready for review</text>
+<rect x="32" y="262" width="76" height="28" rx="8" fill="#34d399" fill-opacity=".85"/><text x="70" y="281" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#07090f" text-anchor="middle">Approve</text>
+<rect x="118" y="262" width="76" height="28" rx="8" fill="none" stroke="#f87171"/><text x="156" y="281" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#f87171" text-anchor="middle">Reject</text></g>
+<g transform="translate(300 30)"><rect width="310" height="340" rx="16" fill="rgba(7,9,15,.8)" stroke="rgba(255,255,255,.12)"/>
+<circle cx="20" cy="20" r="4.5" fill="#f87171"/><circle cx="36" cy="20" r="4.5" fill="#fbbf24"/><circle cx="52" cy="20" r="4.5" fill="#34d399"/><text x="74" y="24" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6b7489">n8n workflow</text>
+<text x="20" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">1</text><text x="44" y="60" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#9aa4b8">Telegram trigger</text>
+<text x="20" y="95" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">2</text><text x="44" y="95" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#9aa4b8">Sheets: find portal</text>
+<text x="20" y="130" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">3</text><text x="44" y="130" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#22d3ee">Browser agent reads</text>
+<text x="20" y="165" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">4</text><text x="44" y="165" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#6b7489">Wait for result</text>
+<text x="20" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">5</text><text x="44" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#a78bfa">OpenAI drafts email</text>
+<text x="20" y="235" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">6</text><text x="44" y="235" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#9aa4b8">Ask manager</text>
+<text x="20" y="270" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">7</text><text x="44" y="270" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#6b7489">Wait for approval</text>
+<text x="20" y="305" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#6b7489">8</text><text x="44" y="305" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#34d399">Gmail sends</text>
+</g></svg></div>
+          <div class="p-body">
+            <div class="p-meta"><span class="p-num">02</span><span class="pub">work</span></div>
+            <h3>Permit Status Agent in n8n</h3>
+            <p>Staff send a permit number to a Telegram bot. The workflow finds the county portal, an AI browser agent reads the status and reviewer comments, OpenAI drafts the customer email, and the manager approves it with one tap before Gmail sends it.</p><p>Self-hosted on a DigitalOcean server and kept running 24/7 with pm2.</p>
+            <div class="tags"><span class="tag">n8n</span><span class="tag">OpenClaw</span><span class="tag">OpenAI</span><span class="tag">Telegram Bot API</span><span class="tag">DigitalOcean</span><span class="tag">pm2</span></div>
+          </div>
+        </article>
+        <article class="p-row reveal">
+          <div class="p-media"><svg viewBox="0 0 640 400" role="img" aria-label="Illustration: share of blank scraped records before and after the fix" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid-dq" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="rgba(255,255,255,0.045)"/></pattern>
+    <radialGradient id="glow-dq" cx="30%" cy="20%" r="80%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".16"/><stop offset=".5" stop-color="#a78bfa" stop-opacity=".08"/><stop offset="1" stop-color="#0c1019" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="#0c1019"/>
+  <rect width="640" height="400" fill="url(#grid-dq)"/>
+  <rect width="640" height="400" fill="url(#glow-dq)"/>
+
+<text x="40" y="52" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6b7489">blank detail rows &#183; 1.86M records audited</text>
+<rect x="70" y="306" width="80" height="14" rx="8" fill="#22d3ee" fill-opacity=".8"/>
+<text x="110" y="296" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecf4" text-anchor="middle">1&#8211;2%</text>
+<text x="110" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#9aa4b8" text-anchor="middle">Jan&#8211;May</text>
+<rect x="210" y="174" width="80" height="146" rx="8" fill="#fbbf24" fill-opacity=".8"/>
+<text x="250" y="164" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecf4" text-anchor="middle">17&#8211;23%</text>
+<text x="250" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#9aa4b8" text-anchor="middle">Jun&#8211;Oct</text>
+<rect x="350" y="111" width="80" height="209" rx="8" fill="#f87171" fill-opacity=".8"/>
+<text x="390" y="101" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecf4" text-anchor="middle">28.6%</text>
+<text x="390" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#9aa4b8" text-anchor="middle">Nov 1&#8211;19</text>
+<rect x="490" y="317" width="80" height="3" rx="8" fill="#34d399" fill-opacity=".8"/>
+<text x="530" y="307" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecf4" text-anchor="middle">0.5%</text>
+<text x="530" y="342" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#9aa4b8" text-anchor="middle">Dec</text>
+<rect x="40" y="320" width="560" height="1" fill="rgba(255,255,255,.14)"/>
+<text x="40" y="74" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#34d399">fix: back off on every</text><text x="196" y="74" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#34d399">detail page, not just the first</text>
+<text x="40" y="374" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6b7489">~700 scrapers &#183; 699 US jurisdictions &#183; feeds the LLM pipeline</text>
+</svg></div>
+          <div class="p-body">
+            <div class="p-meta"><span class="p-num">03</span><span class="pub">work</span></div>
+            <h3>Data Quality for an AI Pipeline</h3>
+            <p>About 700 scrapers feed permit records from 699 US jurisdictions into an LLM pipeline. Some runs reported success while quietly losing data.</p><p>I audited 1.86M records, traced the blank rows to a rate limit on detail pages, and cut them from 28.6% to 0.5%, along with fixes that recovered over 1,200 real permits a week that a filter had been dropping.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Playwright</span><span class="tag">Data quality</span><span class="tag">Observability</span></div>
+          </div>
+        </article>
         <article class="p-row reveal">
           <div class="p-media"><svg viewBox="0 0 640 400" role="img" aria-label="Illustration: Android LLM Agent" preserveAspectRatio="xMidYMid slice">
   <defs>
@@ -643,7 +768,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
 
 </svg></div>
           <div class="p-body">
-            <div class="p-meta"><span class="p-num">01</span><span class="private">private</span></div>
+            <div class="p-meta"><span class="p-num">04</span><span class="private">private</span></div>
             <h3>Android LLM Agent</h3>
             <p>An AI agent that controls an Android phone from plain-English goals. It reads the screen, decides the next step, and taps, types, and swipes until the goal is done.</p><p>Comes with an evaluation framework that compares prompting strategies side by side.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">Pydantic</span><span class="tag">LLM agents</span></div>
@@ -672,7 +797,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
 
 </svg></div>
           <div class="p-body">
-            <div class="p-meta"><span class="p-num">02</span></div>
+            <div class="p-meta"><span class="p-num">05</span></div>
             <h3>SARS-CoV-2 Sequence Clustering</h3>
             <p>Groups SARS-CoV-2 receptor-binding-domain DNA sequences into clusters to find related strains and flag outliers.</p><p>Builds a pairwise Levenshtein (edit) distance matrix, runs DBSCAN on it, scores the result with the silhouette score, and plots clusters against outliers.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">DBSCAN</span><span class="tag">Levenshtein</span><span class="tag">Matplotlib</span></div>
@@ -720,7 +845,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
 
 </svg></div>
           <div class="p-body">
-            <div class="p-meta"><span class="p-num">03</span></div>
+            <div class="p-meta"><span class="p-num">06</span></div>
             <h3>Face Recognition Attendance</h3>
             <p>Automatic classroom attendance on a Raspberry Pi. A USB camera recognizes students in real time and marks them present.</p><p>Uses OpenCV Haar cascades for detection and an LBPH recognizer, then emails the present and absent lists when class ends.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Raspberry Pi</span><span class="tag">IoT</span><span class="tag">SMTP</span></div>
@@ -758,7 +883,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
 
 </svg></div>
           <div class="p-body">
-            <div class="p-meta"><span class="p-num">04</span></div>
+            <div class="p-meta"><span class="p-num">07</span></div>
             <h3>SDN DNS Cache</h3>
             <p>Speeds up DNS lookups in a software-defined network. The Ryu controller intercepts DNS traffic and answers repeat lookups from its own cache instead of forwarding them to the DNS server.</p><p>Tested on a virtual network emulated with Mininet, with BIND9 as the DNS server.</p>
             <div class="tags"><span class="tag">Ryu</span><span class="tag">Mininet</span><span class="tag">OpenFlow</span><span class="tag">BIND9</span><span class="tag">Python</span></div>
@@ -798,7 +923,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
 
 </svg></div>
           <div class="p-body">
-            <div class="p-meta"><span class="p-num">05</span></div>
+            <div class="p-meta"><span class="p-num">08</span></div>
             <h3>Python Ray Tracer</h3>
             <p>A ray tracer built from scratch with NumPy. It casts a ray through every pixel, finds the closest sphere or plane it hits, and shades it from the surface normal and light direction.</p><p>Renders a scene of two spheres on a plane to a PNG, with a step-by-step Jupyter notebook version.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pillow</span><span class="tag">Jupyter</span><span class="tag">Graphics</span></div>
@@ -836,7 +961,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
 
 </svg></div>
           <div class="p-body">
-            <div class="p-meta"><span class="p-num">06</span><span class="pub">published · 2025</span></div>
+            <div class="p-meta"><span class="p-num">09</span><span class="pub">published · 2025</span></div>
             <h3>Indus Script Digitization</h3>
             <p>Deep-learning pipeline that reads the undeciphered Indus Valley script from seal images. YOLOv3 finds each sign, MobileNet identifies it, and a CNN classifies the seal&#39;s motif.</p><p>Everything is archived in a searchable MySQL database. Published in the Journal of Computer Applications in Archaeology.</p>
             <div class="tags"><span class="tag">YOLOv3</span><span class="tag">MobileNet</span><span class="tag">CNN</span><span class="tag">MySQL</span></div>
@@ -858,7 +983,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sk-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
       <div class="reveal">
         <div class="sk-tabs" role="tablist" aria-label="Skill categories">
-          <button role="tab" id="tab-genai" aria-controls="panel-genai" aria-selected="true">GenAI &amp; LLMs<span class="cnt">12</span></button><button role="tab" id="tab-ml" aria-controls="panel-ml" aria-selected="false" tabindex="-1">ML &amp; Data<span class="cnt">12</span></button><button role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false" tabindex="-1">Cloud<span class="cnt">14</span></button><button role="tab" id="tab-devops" aria-controls="panel-devops" aria-selected="false" tabindex="-1">DevOps<span class="cnt">8</span></button><button role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Automation &amp; Tools<span class="cnt">7</span></button>
+          <button role="tab" id="tab-genai" aria-controls="panel-genai" aria-selected="true">GenAI &amp; LLMs<span class="cnt">14</span></button><button role="tab" id="tab-ml" aria-controls="panel-ml" aria-selected="false" tabindex="-1">ML &amp; Data<span class="cnt">12</span></button><button role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false" tabindex="-1">Cloud<span class="cnt">15</span></button><button role="tab" id="tab-devops" aria-controls="panel-devops" aria-selected="false" tabindex="-1">DevOps<span class="cnt">8</span></button><button role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Automation &amp; Tools<span class="cnt">8</span></button>
         </div>
         <div class="sk-panels">
           <div class="sk-grid" role="tabpanel" id="panel-genai" aria-labelledby="tab-genai">
@@ -874,6 +999,8 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
             <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span><span class="sk-name">Prompt engineering</span></div>
             <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="19" cy="14" r="1.6"/><circle cx="9" cy="12" r="1.6"/><path d="M5 18l4-6 3-6M9 12l10 2"/></svg></span><span class="sk-name">FAISS</span></div>
             <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6h-4l2 4H8l2-4H6l4-6H7z"/></svg></span><span class="sk-name">Pinecone</span></div>
+            <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></span><span class="sk-name">LLM evals</span></div>
+            <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="sk-name">LLM security (OWASP)</span></div>
           </div><div class="sk-grid" role="tabpanel" id="panel-ml" aria-labelledby="tab-ml" hidden>
             <div class="sk"><span class="sk-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy" width="40" height="40" /></span><span class="sk-name">Python</span></div>
             <div class="sk"><span class="sk-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tensorflow/tensorflow-original.svg" alt="" loading="lazy" width="40" height="40" /></span><span class="sk-name">TensorFlow</span></div>
@@ -902,6 +1029,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
             <div class="sk"><span class="sk-ico"><i class="si" style="--src:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/googlepubsub.svg);--c:#669DF6"></i></span><span class="sk-name">Pub/Sub</span></div>
             <div class="sk"><span class="sk-ico"><i class="si" style="--src:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/googlecloudstorage.svg);--c:#669DF6"></i></span><span class="sk-name">Cloud Storage</span></div>
             <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4 4-8 8H6v-4z"/><path d="M12 8l4 4"/></svg></span><span class="sk-name">Cloud Build</span></div>
+            <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><span class="sk-name">Secret Manager</span></div>
           </div><div class="sk-grid" role="tabpanel" id="panel-devops" aria-labelledby="tab-devops" hidden>
             <div class="sk"><span class="sk-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" loading="lazy" width="40" height="40" /></span><span class="sk-name">Docker</span></div>
             <div class="sk"><span class="sk-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kubernetes/kubernetes-original.svg" alt="" loading="lazy" width="40" height="40" /></span><span class="sk-name">Kubernetes</span></div>
@@ -919,6 +1047,7 @@ nav.scrolled .nav-inner{background:rgba(12,16,25,.72);backdrop-filter:blur(16px)
             <div class="sk"><span class="sk-ico"><i class="si" style="--src:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/flask.svg);--c:#e8ecf4"></i></span><span class="sk-name">Flask</span></div>
             <div class="sk"><span class="sk-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jira/jira-original.svg" alt="" loading="lazy" width="40" height="40" /></span><span class="sk-name">Jira</span></div>
             <div class="sk"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#sk-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg></span><span class="sk-name">Agile / Scrum</span></div>
+            <div class="sk"><span class="sk-ico"><i class="si" style="--src:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/n8n.svg);--c:#EA4B71"></i></span><span class="sk-name">n8n</span></div>
           </div>
         </div>
       </div>
